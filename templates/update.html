@@ -1,0 +1,68 @@
+{% extends "index.html" %} {% block title %} Update details {% endblock %}
+<!-- update page -->
+{% block content %}
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-4">
+      <h2 class="text-white bg-info text-center p-3">Update student details</h2>
+      <br />
+      <form action="/update/{{data.id}}" method="post">
+        {% csrf_token%}
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter the student name"
+            name="name"
+            value="{{data.name}}"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <input
+            type="email"
+            class="form-control mt-2"
+            placeholder="Enter the student email"
+            name="email"
+            value="{{data.email}}"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Enter the student number"
+            name="number"
+            value="{{data.number}}"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="number"
+            class="form-control mt-2"
+            placeholder="Enter the student age"
+            name="age"
+            value="{{data.age}}"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <select id="gender" class="form-control" name="gender" required>
+            <option selected>{{data.gender}}</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <br />
+        <div class="d-grid gap-2">
+          <button class="btn btn-success" type="submit">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

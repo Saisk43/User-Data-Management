@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+      integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+      crossorigin="anonymous"
+    />
+
+    <title>{% block title %}CRUD operation{% endblock %}</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-md">
+        <a class="navbar-brand" href="/">CRUD PROJECT</a>
+      </div>
+    </nav>
+    {% block content%}
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-md-4">
+          <h2 class="text-white bg-dark text-center p-3">
+            Insert student details
+          </h2>
+          <br />
+          <form action="/insert" method="POST">
+            {% csrf_token%}
+            <div class="form-group">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Enter the student name"
+                name="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <input
+                type="email"
+                class="form-control mt-2"
+                placeholder="Enter the student email"
+                name="email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="number"
+                class="form-control mt-2"
+                placeholder="Enter the student mobile number"
+                name="number"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="number"
+                class="form-control mt-2"
+                placeholder="Enter the student age"
+                name="age"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <select id="gender" class="form-control" name="gender" required>
+                <option selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="others">Others</option>
+              </select>
+            </div>
+            <br />
+            <div class="d-grid gap-2">
+              <button class="btn btn-success" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-md-8">
+          <h2 class="text-center text-white bg-dark p-3">Student Details</h2>
+          {% for message in messages %}
+          <div
+            class="alert alert-{{message.tags}} alert-dismissible fade show"
+            role="alert"
+          >
+            <strong>{{message}}</strong>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="alert"
+              aria-label="Close"
+            ></button>
+          </div>
+          {% endfor %}
+          <table class="table">
+            <thead>
+              <tr>
+                <!--                      <th scope="col">Id</th>-->
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Number</th>
+                <th scope="col">Age</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Edit</th>
+                <th scope="col">Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in data %}
+              <tr>
+                <!--                      <th scope="row">{{d.id}}</th>-->
+                <td>{{d.name}}</td>
+                <td>{{d.email}}</td>
+                <td>{{d.number}}</td>
+                <td>{{d.age}}</td>
+                <td>{{d.gender}}</td>
+                <td>
+                  <a
+                    href="/update/{{d.id}}"
+                    class="btn btn-outline-primary"
+                    type="button"
+                    >Edit</a
+                  >
+                </td>
+                <td>
+                  <a
+                    href="/delete/{{d.id}}"
+                    class="btn btn-outline-danger"
+                    type="button"
+                    >Delete</a
+                  >
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    {% endblock %}
+
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+      integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+      integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
